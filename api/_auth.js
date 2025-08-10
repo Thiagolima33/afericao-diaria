@@ -1,0 +1,1 @@
+const jwt=require('jsonwebtoken');function requireAuth(req){const a=req.headers.authorization||'';const t=a.replace('Bearer ','').trim();if(!t) throw new Error('Sem token');return jwt.verify(t,process.env.JWT_SECRET);}module.exports={requireAuth};
